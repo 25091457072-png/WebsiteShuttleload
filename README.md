@@ -25,21 +25,15 @@ Aplikasi web analisis olahraga untuk **UAS Teknologi Olahraga**, D4 Analisis Per
 
 ---
 
-## Struktur Proyek (HTML, CSS & JS Eksternal — Nol Inline)
+## Struktur Proyek (React JSX + Berkas UAS)
 
 ```text
 shuttleload-srpe/
-├── index.html                               # Aplikasi web utama (5 tab, nol inline CSS/JS)
+├── shuttleload-jsx.html                     # Website React JSX siap buka langsung di browser
+├── ShuttleLoad.jsx                          # Komponen React JSX modular (untuk Vite / Next.js / React)
 ├── css/
-│   ├── styles.css                           # Stylesheet utama + tema terang/gelap + responsif
-│   ├── print.css                            # Stylesheet cetak PDF dari aplikasi
 │   └── rumus-sheet.css                      # Stylesheet lembar rumus 1 halaman A4
 ├── js/
-│   ├── formulas.js                          # Mesin rumus ilmiah murni & audit hitung manual
-│   ├── data.js                              # Data uji 6 atlet × 28 hari (berlabel SIMULASI)
-│   ├── charts.js                            # 4 grafik interaktif Canvas 2D HiDPI
-│   ├── export.js                            # Ekspor CSV, Backup JSON & Print PDF
-│   ├── app.js                               # Controller UI, validasi, CRUD, localStorage
 │   └── rumus-print.js                       # Event cetak lembar rumus standalone
 ├── deliverables/
 │   ├── lembar_rumus_dan_rujukan.html        # Lembar rumus & rujukan 1 hlm (Print → Save as PDF)
@@ -52,12 +46,14 @@ shuttleload-srpe/
 
 ---
 
-## Cara Menjalankan & Deploy Link Aktif (Tanpa Instalasi)
+## Cara Menjalankan & Deploy Link Aktif
 
 ### Uji Lokal
-Cukup klik dua kali file `index.html` di browser Chrome / Edge / Firefox. Karena seluruh script dimuat sebagai file eksternal klasik (`defer`) tanpa ketergantungan CDN atau server backend, aplikasi langsung berjalan penuh bahkan secara offline!
+- **Website React JSX langsung di browser (tanpa instalasi Node.js):** Klik dua kali file `shuttleload-jsx.html` (memerlukan koneksi internet untuk React 18 & Babel Standalone CDN; data tetap tersimpan otomatis di `localStorage` browser).
+- **Komponen React JSX modular:** `ShuttleLoad.jsx` dapat langsung diimpor ke proyek Vite / Next.js / React (`import ShuttleLoad from "./ShuttleLoad.jsx"`).
 
 ### Deploy Gratis ke Internet (Pilih Salah Satu)
+Sebelum deploy, salin/ubah nama `shuttleload-jsx.html` menjadi `index.html` agar otomatis terbuka sebagai halaman utama.
 1. **Netlify Drop (paling cepat, ±1 menit):**
    - Buka https://app.netlify.com/drop
    - Tarik & lepas seluruh folder `shuttleload-srpe` ke halaman tersebut
@@ -82,7 +78,7 @@ Cukup klik dua kali file `index.html` di browser Chrome / Edge / Firefox. Karena
 
 ## Transparansi Alat Bantu & Rujukan Ilmiah
 
-- **Alat Bantu Pengembangan:** HTML5, CSS3, JavaScript (ES6+) eksternal murni, Canvas 2D API, `localStorage`, serta bantuan AI dalam penyusunan struktur kode dan dokumentasi (sesuai ketentuan Slide 9 PPT UAS).
+- **Alat Bantu Pengembangan:** React 18 (JSX), Canvas 2D API, `localStorage`, serta bantuan AI dalam penyusunan struktur kode dan dokumentasi (sesuai ketentuan Slide 9 PPT UAS).
 - **Rujukan Ilmiah:**
   1. Borg, G. A. (1982). Psychophysical bases of perceived exertion. *Med Sci Sports Exerc*, 14(5), 377–381.
   2. Foster, C. (1998). Monitoring training in athletes with reference to overtraining syndrome. *Med Sci Sports Exerc*, 30(7), 1164–1168. doi:10.1097/00005768-199807000-00023
